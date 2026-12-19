@@ -1,0 +1,43 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: voiture-service
+  cloud:
+    consul:
+      enabled: false
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
+---
+spring:
+  config:
+    activate:
+      on-profile: eureka
+eureka:
+  client:
+    enabled: true
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+---
+spring:
+  config:
+    activate:
+      on-profile: consul
+  cloud:
+    consul:
+      enabled: true
+      host: localhost
+      port: 8500
+      discovery:
+        register: true
+        health-check-path: /health
+        health-check-interval: 10s
+eureka:
+  client:
+    enabled: false
+
